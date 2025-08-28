@@ -1,0 +1,152 @@
+src/main/java/com/cafemanagement/cafemanagementbackend/
+├── config/
+│   └── SecurityConfig.java
+│   └── WebConfig.java (nếu có cấu hình CORS, Converters, v.v.)
+│   └── AppConfig.java (các bean chung)
+│
+├── exception/
+│   ├── ResourceNotFoundException.java
+│   ├── DuplicateEmailException.java
+│   └── GlobalExceptionHandler.java (@ControllerAdvice)
+│
+├── security/
+│   ├── NhanVienUserDetailsService.java
+│   └── JwtAuthFilter.java (nếu dùng JWT)
+│   └── JwtUtil.java (nếu dùng JWT)
+│
+├── util/
+│   └── MapperUtil.java (nếu dùng ModelMapper/MapStruct)
+│   └── DateUtil.java
+│
+├── auth/ (Tùy chọn: nếu bạn có logic đăng nhập/đăng ký phức tạp)
+│   ├── controller/
+│   │   └── AuthController.java
+│   ├── service/
+│   │   └── AuthService.java
+│   └── dto/
+│       ├── LoginRequest.java
+│       └── AuthResponse.java
+│
+├── employee/ (Quản lý Nhân sự & Lịch làm việc)
+│   ├── controller/
+│   │   ├── EmployeeController.java
+│   │   └── ScheduleController.java
+│   ├── service/
+│   │   ├── EmployeeService.java
+│   │   └── ScheduleService.java
+│   ├── repository/
+│   │   ├── NhanVienRepository.java
+│   │   ├── LichLamViecRepository.java
+│   │   ├── ChamCongRepository.java
+│   │   └── CaLamViecRepository.java
+│   ├── entity/
+│   │   ├── NhanVien.java
+│   │   ├── LichLamViec.java
+│   │   ├── ChamCong.java
+│   │   └── CaLamViec.java
+│   └── dto/
+│       ├── nhanvien/
+│       │   ├── NhanVienRequest.java
+│       │   └── NhanVienResponse.java
+│       ├── ca_lam_viec/
+│       │   ├── CaLamViecRequest.java
+│       │   └── CaLamViecResponse.java
+│       └── lich_lam_viec/
+│           ├── LichLamViecRequest.java
+│           └── LichLamViecResponse.java
+│
+├── menu/ (Quản lý Thực đơn & Công thức)
+│   ├── controller/
+│   │   └── MenuItemController.java
+│   ├── service/
+│   │   └── MenuItemService.java
+│   ├── repository/
+│   │   ├── ThucDonRepository.java
+│   │   └── CongThucRepository.java
+│   ├── entity/
+│   │   ├── ThucDon.java
+│   │   └── CongThuc.java
+│   └── dto/
+│       ├── menuitem/
+│       │   ├── MenuItemRequest.java
+│       │   └── MenuItemResponse.java
+│       └── recipe/
+│           ├── RecipeRequest.java
+│           └── RecipeResponse.java
+│
+├── inventory/ (Quản lý Kho & Nhà cung cấp)
+│   ├── controller/
+│   │   ├── InventoryController.java
+│   │   └── SupplierController.java
+│   ├── service/
+│   │   ├── InventoryService.java
+│   │   └── SupplierService.java
+│   ├── repository/
+│   │   ├── NguyenVatLieuRepository.java
+│   │   ├── PhieuNhapKhoRepository.java
+│   │   ├── NhaCungCapRepository.java
+│   │   └── ChiTietPhieuNhapKhoRepository.java
+│   ├── entity/
+│   │   ├── NguyenVatLieu.java
+│   │   ├── PhieuNhapKho.java
+│   │   ├── NhaCungCap.java
+│   │   └── ChiTietPhieuNhapKho.java
+│   └── dto/
+│       ├── raw_material/
+│       │   ├── RawMaterialRequest.java
+│       │   └── RawMaterialResponse.java
+│       ├── supplier/
+│       │   ├── SupplierRequest.java
+│       │   └── SupplierResponse.java
+│       └── import_receipt/
+│           ├── ImportReceiptRequest.java
+│           └── ImportReceiptResponse.java
+│
+├── table/ (Quản lý Bàn)
+│   ├── controller/
+│   │   └── TableController.java
+│   ├── service/
+│   │   └── TableService.java
+│   ├── repository/
+│   │   └── BanRepository.java
+│   ├── entity/
+│   │   └── Ban.java
+│   └── dto/
+│       ├── table/
+│       │   ├── TableRequest.java
+│       │   └── TableResponse.java
+│
+├── order/ (Quản lý Đơn hàng & Thanh toán - Ki-ốt)
+│   ├── controller/
+│   │   ├── OrderController.java
+│   │   ├── PaymentController.java
+│   │   └── PromotionController.java
+│   ├── service/
+│   │   ├── OrderService.java
+│   │   ├── PaymentService.java
+│   │   └── PromotionService.java
+│   ├── repository/
+│   │   ├── DonHangRepository.java
+│   │   ├── ChiTietDonHangRepository.java
+│   │   ├── ThanhToanRepository.java
+│   │   └── KhuyenMaiRepository.java
+│   ├── entity/
+│   │   ├── DonHang.java
+│   │   ├── ChiTietDonHang.java
+│   │   ├── ThanhToan.java
+│   │   └── KhuyenMai.java
+│   └── dto/
+│       ├── order/
+│       │   ├── OrderRequest.java
+│       │   └── OrderResponse.java
+│       ├── order_item/
+│       │   ├── OrderItemRequest.java
+│       │   └── OrderItemResponse.java
+│       ├── payment/
+│       │   ├── PaymentRequest.java
+│       │   └── PaymentResponse.java
+│       └── promotion/
+│           ├── PromotionRequest.java
+│           └── PromotionResponse.java
+│
+└── CafeManagementBackendApplication.java

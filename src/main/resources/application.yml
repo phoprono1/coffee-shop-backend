@@ -1,0 +1,43 @@
+server:
+  port: ${PORT:8080} # Render sẽ cung cấp biến PORT, nếu không có thì dùng 8080
+
+spring:
+  application:
+    name: cafe-management-backend
+  datasource:
+    # Ưu tiên đọc từ biến môi trường DATABASE_URL do Render cung cấp
+    # Nếu không có, dùng chuỗi kết nối tới DB local của bạn
+    url: ${DATABASE_URL:jdbc:postgresql://localhost:5432/cafe_db}
+    username: ${DB_USERNAME:postgres}
+    password: ${DB_PASSWORD:hoangpho}
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+
+# Cấu hình Swagger
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+  api-docs:
+    path: /v3/api-docs
+
+# Cấu hình bảo mật
+application:
+  security:
+    jwt:
+      # Lấy khóa bí mật từ biến môi trường, không bao giờ hardcode ở đây!
+      secret-key: ${JWT_SECRET_KEY:fy1M52HPMsLAhTKxDN9ceTMROkKZh9bz+C7rQDbJGnQ=}
+      expiration: 86400000 # 24 giờ
+
+  vnpay:
+    tmn-code: 6YDLOH27      # Mã Terminal Merchant (lấy từ VNPAY Sandbox)
+    hash-secret: V8J3PFH8LAKXDJYOBA4ANJ2N5BL7CE19 # Secret Key để hash dữ liệu (lấy từ VNPAY Sandbox)
+    api-url: https://sandbox.vnpayment.vn/paymentv2/vpcpay.html # URL API của VNPAY cho môi trường test
+    return-url: http://localhost:3000/pos/payment-result # URL frontend sẽ redirect về sau khi thanh toán trên VNPAY (chỉnh sửa theo domain FE của bạn)
+    ipn-url: https://mf46b2t3-8080.asse.devtunnels.ms/api/v1/thanh-toan/vnpay-ipn # Endpoint backend của bạn sẽ nhận IPN từ VNPAY (VNPAY không thể gọi về localhost, nhưng chúng ta sẽ mô phỏng)
+    bank-code: VNBANK
